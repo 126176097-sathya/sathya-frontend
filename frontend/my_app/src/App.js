@@ -1,34 +1,22 @@
-import React, { useState } from "react";
-import axios from "axios";
-import {Route,Routes,Link} from "react-router-dom";
-import Home from "./components/Home";
-import Add from "./components/Add";
-import Update from "./components/Update";
-import Delete from "./components/Delete";
-
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import AddCar from "./pages/AddCar";
+import UpdateCar from "./pages/UpdateCar";
+import DeleteCar from "./pages/DeleteCar";
 
 function App() {
- 
   return (
-    <>
-      <h1>Book Management</h1>
-
-      <nav style={{"display":"flex","gap":"25px"}}>
-        <Link to="/">Load</Link>
-        <Link to="/add">Add</Link>
-        <Link to="/update">Update</Link>
-        <Link to="/delete">Delete</Link>
-      </nav>
-
-      
-
-      <Routes>
-        <Route path="/" element={<Home/>} />
-        <Route path="/add" element={<Add/>} />
-        <Route path="/update" element={<Update/>} />
-        <Route path="/delete" element={<Delete/>} />
-      </Routes>
-    </>
+    <Router>
+      <div style={{ textAlign: "center", marginTop: "30px" }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/add" element={<AddCar />} />
+          <Route path="/update" element={<UpdateCar />} />
+          <Route path="/delete" element={<DeleteCar />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
